@@ -76,55 +76,6 @@ impl Canvas {
                 packets[idx] = packet::Packet::new(ttl_second_half, a, !nred_bits);
                 idx += 1;
             }
-            // for y in 0..8u8 {
-            //     let mut nred_bits: u8 = 0;
-            //     let mut ngreen_bits: u8 = 0;
-            //     for x in 0..8u8 {
-            //         match self.image[y as usize][x_offset + x as usize] {
-            //             Color::Red => nred_bits |= 1 << x,
-            //             Color::Green => ngreen_bits |= 1 << x,
-            //             Color::Yellow => {
-            //                 nred_bits |= 1 << x;
-            //                 ngreen_bits |= 1 << x;
-            //             }
-            //             Color::Off => {}
-            //         }
-            //     }
-            // }
-            // // First half: row 0-3, bits 0-3 green, bits 4-7 red
-            // let mut first_half_bits: u8 = 0;
-            // // Second half: columns 4-7, bits 0-3 green, bits 4-7 red
-            // let mut second_half_bits: u8 = 0;
-
-            // for col in 0..4u8 {
-            //     let x = x_offset + col as usize;
-            //     let color = self.image[row as usize][x];
-
-            //     if matches!(color, Color::Green | Color::Yellow) {
-            //         first_half_bits |= 1 << col;
-            //     }
-            //     if matches!(color, Color::Red | Color::Yellow) {
-            //         first_half_bits |= 1 << (col + 4);
-            //     }
-            // }
-
-            // for col in 4..8u8 {
-            //     let x = x_offset + col as usize;
-            //     let bit_pos = col - 4;
-            //     let color = self.image[row as usize][x];
-
-            //     if matches!(color, Color::Green | Color::Yellow) {
-            //         second_half_bits |= 1 << bit_pos;
-            //     }
-            //     if matches!(color, Color::Red | Color::Yellow) {
-            //         second_half_bits |= 1 << (bit_pos + 4);
-            //     }
-            // }
-
-            // packets[idx] = packet::Packet::new(ttl_first_half, first_half_bits, row);
-            // idx += 1;
-            // packets[idx] = packet::Packet::new(ttl_second_half, second_half_bits, row);
-            // idx += 1;
         }
 
         (packets, idx)
