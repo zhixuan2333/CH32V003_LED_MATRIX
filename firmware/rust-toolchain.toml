@@ -1,0 +1,4 @@
+[toolchain]
+channel = "nightly-2025-12-18"
+# targets = ["riscv32ec-unknown-none-elf"]
+components = ["rust-src", "rustfmt", "clippy"]

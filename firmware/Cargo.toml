@@ -1,0 +1,45 @@
+[package]
+name = "firmware"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ch32-hal = { git = "https://github.com/ch32-rs/ch32-hal.git", version = "0.1.0", features = [
+    "ch32v003f4p6",
+    "memory-x",
+    "embassy",
+    "time-driver-tim2",
+    "rt",
+] }
+embassy-executor = { version = "0.9.1", features = [
+    "arch-spin",
+    "executor-thread",
+] }
+embassy-time = "0.5.0"
+
+# This is okay because we should automatically use whatever ch32-hal uses
+qingke = "0.6.1"
+qingke-rt = { version = "0.6.1", features=["highcode"] }
+
+panic-halt = "1.0"
+
+embedded-hal = "1.0.0"
+
+display-interface-spi = "0.5.0"
+embedded-graphics = "0.8.1"
+micromath = { version = "2.1.0", features = ["num-traits"] }
+embassy-sync = "0.7.2"
+
+led-matrix = { version = "0.1.0", path = "../led-matrix", features = ["no-std"] }
+
+[profile.release]
+strip = false   # symbols are not flashed to the microcontroller, so don't strip them.
+lto = true
+opt-level = "z" # Optimize for size.
+
+[profile.dev]
+overflow-checks = false
+
+# [patch.crates-io]
+# qingke = { path = "../../../qingke" }
+# qingke-rt = { path = "../../../qingke/qingke-rt" }
